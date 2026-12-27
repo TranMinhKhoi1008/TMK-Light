@@ -26,11 +26,11 @@ jobs:
           - name: macos-arm64
             os: macos-latest
             target: aarch64-apple-darwin
-            bundles: "dmg"
+            bundles: "dmg,app"
           - name: macos-x64
             os: macos-latest
             target: x86_64-apple-darwin
-            bundles: "dmg"
+            bundles: "dmg,app"
 
     name: Build ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -122,7 +122,11 @@ jobs:
       - name: Package Portable bundle (macOS)
         if: runner.os == 'macOS'
         run: |
-          APP_PATH="src-tauri/target/${{ matrix.target }}/release/bundle/macos/TMK Light.app"
+          APP_PATH="$(find "src-tauri/target/${{ matrix.target }}/release/bundle" -maxdepth 3 -name "*.app" -type d | head -n 1)"
+          if [ -z "$APP_PATH" ]; then
+            echo "ERROR: No .app bundle found!"
+            exit 1
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "TMK-Light-v0.1.0-${{ matrix.name }}-portable.zip"
 
       - name: Upload Portable bundle to Release
