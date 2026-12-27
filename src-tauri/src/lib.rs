@@ -47,6 +47,11 @@ pub fn run() {
                 bundled_dirs.push(res_dir.join("presets").join("default"));
                 bundled_dirs.push(res_dir.join("default"));
             }
+            if let Ok(exe_path) = std::env::current_exe() {
+                if let Some(exe_dir) = exe_path.parent() {
+                    bundled_dirs.push(exe_dir.join("presets").join("default"));
+                }
+            }
             bundled_dirs.push(PathBuf::from("presets/default"));
             bundled_dirs.push(PathBuf::from("../presets/default"));
             bundled_dirs.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../presets/default"));
