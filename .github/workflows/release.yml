@@ -96,7 +96,7 @@ jobs:
           tagName: v__VERSION__
           releaseName: "TMK Light v__VERSION__"
           releaseBody: "Bản phát hành TMK Light cho Linux (.deb / .AppImage / portable), Windows (.exe / portable .zip) và macOS (.dmg / portable .zip cho Apple Silicon & Intel)."
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
 
       - name: Package Portable bundle (Linux)
@@ -134,7 +134,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          draft: true
+          draft: false
           files: |
             TMK-Light-*-portable.zip
             TMK-Light-*-portable.tar.gz
