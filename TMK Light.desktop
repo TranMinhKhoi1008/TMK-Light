@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=TMK Light
+Comment=Lightweight GPU Photo Editor & Batch Exporter
+Exec="/home/khoi/Desktop/APP CHỈNH ẢNH/src-tauri/target/release/lumalite"
+Icon=/home/khoi/Desktop/APP CHỈNH ẢNH/src-tauri/icons/icon.png
+Terminal=false
+Type=Application
+Categories=Graphics;Photography;
+StartupWMClass=lumalite

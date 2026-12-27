@@ -1,0 +1,29 @@
+[package]
+name = "lumalite"
+version = "0.1.0"
+description = "LumaLite — Lightweight cross-platform Lightroom Develop clone"
+edition = "2021"
+
+[lib]
+name = "lumalite_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "tiff", "bmp"] }
+kamadak-exif = "0.5"
+lru = "0.12"
+
+# Optimize dependencies (image, zune-jpeg, etc.) even in `tauri dev` for 15-25x faster RAW/JPEG decode
+[profile.dev.package."*"]
+opt-level = 2
+
+
